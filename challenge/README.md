@@ -36,3 +36,9 @@ To participate, attach the JSON in the TornadoVM GPU Challenge discussion or sub
 Maintainers review metadata and checksums with `python3 challenge/board.py check FILE` and regenerate the table with `python3 challenge/board.py build`. Format checks cannot prove a reported time. Keep submissions in the community section until a second person reproduces the same workload on equivalent hardware, shares raw samples and documents the environment and review link. Record those reruns separately under `results/verified/`. Project measurements stay in `results/reference/`.
 
 For a consistency check run `python3 -m unittest discover -s challenge` and `python3 challenge/board.py verify`.
+
+## A visual correctness check
+
+`jbang run mandelbrot` compares the escape count of all 786,432 pixels to Java before writing a PNG. The fixed-point loop returned the same image on the three project configurations. It is separate from the timed challenge.
+
+![Mandelbrot set rendered by the Java GPU kernel](mandelbrot.png)
