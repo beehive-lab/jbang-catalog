@@ -7,6 +7,38 @@
     "gpullama3": {
       "script-ref": "https://raw.githubusercontent.com/beehive-lab/jitllm/main/JitllmCli.java",
       "description": "Former name of jitllm, kept so existing commands keep working"
+    },
+    "demo": {
+      "script-ref": "gpu/TornadoDemo.java",
+      "properties": {
+        "gpudemo.command": "demo"
+      },
+      "description": "Run a Java box blur on a GPU and check every pixel"
+    },
+    "doctor": {
+      "script-ref": "gpu/TornadoDemo.java",
+      "properties": {
+        "gpudemo.command": "doctor"
+      },
+      "description": "Find GPUs visible to TornadoVM"
+    },
+    "mandelbrot": {
+      "script-ref": "gpu/TornadoDemo.java",
+      "properties": {
+        "gpudemo.command": "mandelbrot"
+      },
+      "description": "Render a fractal on a GPU and save a PNG"
+    },
+    "benchmark": {
+      "script-ref": "gpu/TornadoDemo.java",
+      "properties": {
+        "gpudemo.command": "benchmark"
+      },
+      "description": "Compare four Java workloads with their GPU implementations"
+    },
+    "starter": {
+      "script-ref": "gpu/Starter.java",
+      "description": "Create a standalone TornadoVM Maven project"
     }
   }
 }
