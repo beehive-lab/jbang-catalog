@@ -23,7 +23,7 @@ To run the blur you need [JBang](https://www.jbang.dev/download/), network acces
 
 ## See what the Java loop becomes
 
-No GPU or TornadoVM SDK is needed for source generation. In a clone of the catalog, try the same [Java blur](gpu/Kernels.java) on two targets.
+No GPU or TornadoVM SDK is needed for source generation. Try the pinned version with `jbang emit@beehive-lab/jbang-catalog/f24c5937615e84f562cb38a59fa93152e268d59a opencl blur`. In a clone of the catalog, try the same [Java blur](gpu/Kernels.java) on two targets.
 
 ```bash
 jbang run emit cuda blur
