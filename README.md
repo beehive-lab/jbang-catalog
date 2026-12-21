@@ -8,10 +8,11 @@ jbang demo@beehive-lab
 
 For the [pinned challenge version](https://github.com/beehive-lab/TornadoVM/discussions/1478), run `jbang demo@beehive-lab/jbang-catalog/f0cecca32098b257448870510f16ae3728b2c4b5`. This also works while the short names await catalog review.
 
-You need [JBang](https://www.jbang.dev/download/), network access on first use and a GPU runtime. JBang selects JDK 25 and downloads TornadoVM from Maven Central. Inspect the source before trusting a remote script. In a clone of this catalog, use `jbang run demo` or `jbang run doctor` to test local changes.
+To run the blur you need [JBang](https://www.jbang.dev/download/), network access on first use and a GPU runtime. JBang selects JDK 25 and downloads TornadoVM from Maven Central. Inspect the source before trusting a remote script. In a clone of this catalog, use `jbang run demo` or `jbang run doctor` to test local changes.
 
 | Command | What you get |
 |---|---|
+| `jbang emit@beehive-lab metal blur` | Generated GPU source, no GPU required |
 | `jbang doctor@beehive-lab` | Visible GPUs and device indexes |
 | `jbang demo@beehive-lab` | CPU and GPU times including transfers, plus a correctness check |
 | `jbang mandelbrot@beehive-lab` | An exact pixel check and a new `mandelbrot.png` |
@@ -19,6 +20,19 @@ You need [JBang](https://www.jbang.dev/download/), network access on first use a
 | `jbang starter@beehive-lab my-gpu-app` | A [Maven project](gpu/starter) you can edit. Run `mvn -q compile exec:exec` inside it with JDK 25 |
 | `jbang jitllm@beehive-lab -m model.gguf -p "Hello!"` | [Local LLM inference](https://github.com/beehive-lab/jitllm/discussions/373) with your GGUF file and JDK 22+ |
 | `jbang gpullama3@beehive-lab` | Earlier name for the same jitLLM script |
+
+## See what the Java loop becomes
+
+No GPU or TornadoVM SDK is needed for source generation. In a clone of the catalog, try the same [Java blur](gpu/Kernels.java) on two targets.
+
+```bash
+jbang run emit cuda blur
+jbang run emit opencl blur
+```
+
+Compare how the two kernels compute the pixel index. CUDA uses `blockIdx` and `threadIdx`, while OpenCL uses `get_global_id`. Choose `cuda`, `opencl`, `metal` or `hip` and one of `blur`, `matmul`, `similarity`, `monteCarlo` or `mandelbrot`. The [compiler script](gpu/Emit.java) emits source to stdout and diagnostics to stderr. This checks code generation only. To check the results on a GPU, use the demo or benchmark.
+
+For a host without a JDK at deployment time, [build the pixel check as a GraalVM native executable](gpu/NATIVE_IMAGE.md). The CUDA driver and NVRTC are still required.
 
 ## Pick a device
 
@@ -31,6 +45,7 @@ The demo checks the whole output and will fail if the GPU cannot run the kernel.
 ## Test locally
 
 ```bash
+tests/emit.sh                   # five Java methods for each of four targets
 tests/smoke.sh --no-gpu          # CLI errors and Maven compilation
 tests/smoke.sh --backend cuda    # also run the examples and check the report
 python3 -m unittest discover -s challenge

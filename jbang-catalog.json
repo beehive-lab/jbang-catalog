@@ -39,6 +39,10 @@
     "starter": {
       "script-ref": "gpu/Starter.java",
       "description": "Create a standalone TornadoVM Maven project"
+    },
+    "emit": {
+      "script-ref": "gpu/Emit.java",
+      "description": "Inspect the GPU source generated from a Java demo without a GPU"
     }
   }
 }
