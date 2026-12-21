@@ -6,6 +6,8 @@ Try [TornadoVM](https://github.com/beehive-lab/TornadoVM) without installing its
 jbang demo@beehive-lab
 ```
 
+For the [pinned challenge version](https://github.com/beehive-lab/TornadoVM/discussions/1478), run `jbang demo@beehive-lab/jbang-catalog/f0cecca32098b257448870510f16ae3728b2c4b5`. This also works while the short names await catalog review.
+
 You need [JBang](https://www.jbang.dev/download/), network access on first use and a GPU runtime. JBang selects JDK 25 and downloads TornadoVM from Maven Central. Inspect the source before trusting a remote script. In a clone of this catalog, use `jbang run demo` or `jbang run doctor` to test local changes.
 
 | Command | What you get |

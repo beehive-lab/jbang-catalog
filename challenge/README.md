@@ -31,7 +31,7 @@ Use these times to understand launch and transfer costs. The Java baseline is si
 
 The benchmark has no submission code. Open the JSON before sharing it. It contains the GPU name, backend, OS family, architecture, logical CPU count, software versions, timings and result checksums. It excludes usernames, hostnames, paths, device IDs and timestamps. Posting to GitHub is public and associates your GitHub account with your post.
 
-To participate, attach the JSON in the TornadoVM GPU Challenge discussion or submit it under `challenge/results/community/` as a pull request with a lower-case, hyphenated filename. Include CPU model, driver version, power mode and anything unusual in the description. Leave private identifiers out. Anyone can inspect the JSON without running contributed code.
+To participate, attach the JSON in the [TornadoVM GPU Challenge discussion](https://github.com/beehive-lab/TornadoVM/discussions/1478) or submit it under `challenge/results/community/` as a pull request with a lower-case, hyphenated filename. Include CPU model, driver version, power mode and anything unusual in the description. Leave private identifiers out. Anyone can inspect the JSON without running contributed code.
 
 Maintainers review metadata and checksums with `python3 challenge/board.py check FILE` and regenerate the table with `python3 challenge/board.py build`. Format checks cannot prove a reported time. Keep submissions in the community section until a second person reproduces the same workload on equivalent hardware, shares raw samples and documents the environment and review link. Record those reruns separately under `results/verified/`. Project measurements stay in `results/reference/`.
 
