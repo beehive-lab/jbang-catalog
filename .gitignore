@@ -1,0 +1,6 @@
+__pycache__/
+*.class
+/mandelbrot.png
+/result.json
+/tornado-starter/
+target/
